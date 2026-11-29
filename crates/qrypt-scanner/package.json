@@ -1,0 +1,36 @@
+﻿{
+    "name":  "@qrypt/scanner",
+    "version":  "0.1.0",
+    "private":  false,
+    "type":  "module",
+    "sideEffects":  false,
+    "dependencies":  {
+                         "fast-glob":  "^3.3.3",
+                         "ignore":  "^7.0.5",
+                         "chokidar":  "^4.0.3",
+                         "@qrypt/core":  "workspace:*",
+                         "@qrypt/parsers":  "workspace:*",
+                         "@qrypt/rules":  "workspace:*",
+                         "@qrypt/semantic":  "workspace:*"
+                     },
+    "devDependencies":  {
+                            "typescript":  "^5.9.3",
+                            "tsup":  "^8.5.0",
+                            "vitest":  "^4.0.0",
+                            "@types/node":  "^26.0.0"
+                        },
+    "scripts":  {
+                    "build":  "tsup src/index.ts --format esm --dts",
+                    "typecheck":  "tsc -p tsconfig.json --noEmit",
+                    "test":  "vitest run",
+                    "clean":  "node -e \"process.exit(0)\""
+                },
+    "main":  "./dist/index.js",
+    "types":  "./dist/index.d.ts",
+    "exports":  {
+                    ".":  {
+                              "types":  "./dist/index.d.ts",
+                              "import":  "./dist/index.js"
+                          }
+                }
+}

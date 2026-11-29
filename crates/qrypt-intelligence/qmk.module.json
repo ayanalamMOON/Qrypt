@@ -1,0 +1,32 @@
+﻿{
+    "id":  "@qrypt/intelligence",
+    "version":  "0.1.0",
+    "apiVersion":  "1",
+    "runtime":  "node",
+    "moduleFormat":  "esm",
+    "provides":  [
+                     "qrypt.llm.inference",
+                     "qrypt.llm.structured-output",
+                     "qrypt.security.project-review"
+                 ],
+    "requires":  [
+                     "qrypt.kernel"
+                 ],
+    "optionalRequires":  [
+
+                         ],
+    "permissions":  [
+                        "network.loopback"
+                    ],
+    "lifecycle":  [
+                      "configure",
+                      "register",
+                      "start",
+                      "stop",
+                      "dispose"
+                  ],
+    "healthChecks":  [
+
+                     ],
+    "status":  "experimental"
+}

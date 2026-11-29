@@ -1,0 +1,50 @@
+version: 1
+updated_at: "2026-11-27"
+algorithms:
+  - id: rsa
+    canonical_name: RSA
+    family: public-key
+    roles: [digital-signature, key-transport]
+    quantum_status: vulnerable-to-shor
+    evidence_policy: reviewed-registry
+  - id: ecdsa
+    canonical_name: ECDSA
+    family: elliptic-curve
+    roles: [digital-signature]
+    quantum_status: vulnerable-to-shor
+    evidence_policy: reviewed-registry
+  - id: ecdh
+    canonical_name: ECDH
+    family: elliptic-curve
+    roles: [key-establishment]
+    quantum_status: vulnerable-to-shor
+    evidence_policy: reviewed-registry
+  - id: ml-kem
+    canonical_name: ML-KEM
+    standard: NIST-FIPS-203
+    family: post-quantum-kem
+    roles: [key-establishment]
+    quantum_status: standardized-post-quantum
+  - id: ml-dsa
+    canonical_name: ML-DSA
+    standard: NIST-FIPS-204
+    family: post-quantum-signature
+    roles: [digital-signature]
+    quantum_status: standardized-post-quantum
+  - id: slh-dsa
+    canonical_name: SLH-DSA
+    standard: NIST-FIPS-205
+    family: post-quantum-signature
+    roles: [digital-signature]
+    quantum_status: standardized-post-quantum
+  - id: aes
+    canonical_name: AES
+    family: symmetric
+    roles: [encryption]
+    quantum_status: quantum-security-margin-review
+    notes: "Do not classify as broken solely due to Grover's algorithm. Assess key length and context."
+  - id: sha2
+    canonical_name: SHA-2
+    family: hash
+    roles: [hashing, integrity, prehash]
+    quantum_status: quantum-security-margin-review

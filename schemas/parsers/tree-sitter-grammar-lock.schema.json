@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://qrypt.dev/schemas/tree-sitter-grammar-lock-1.0.0.json",
+  "title": "Qrypt Tree-sitter Grammar Lock",
+  "type": "object",
+  "required": ["schemaVersion", "package", "toolchain", "runtime", "grammars"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "package": {
+      "type": "object",
+      "required": ["name", "version"],
+      "properties": {
+        "name": { "const": "@2h2d/tree-sitter-wasms" },
+        "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" }
+      },
+      "additionalProperties": false
+    },
+    "toolchain": {
+      "type": "object",
+      "required": ["treeSitter", "wasiSdk", "binaryen"],
+      "properties": {
+        "treeSitter": { "type": "string", "minLength": 1 },
+        "wasiSdk": { "type": "string", "minLength": 1 },
+        "binaryen": { "type": "string", "minLength": 1 }
+      },
+      "additionalProperties": false
+    },
+    "runtime": {
+      "type": "object",
+      "required": ["package", "version"],
+      "properties": {
+        "package": { "const": "web-tree-sitter" },
+        "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" }
+      },
+      "additionalProperties": false
+    },
+    "grammars": {
+      "type": "array",
+      "minItems": 6,
+      "items": {
+        "type": "object",
+        "required": ["name", "file", "sha256", "bytes", "source"],
+        "properties": {
+          "name": { "enum": ["go", "rust", "typescript", "tsx", "javascript", "python"] },
+          "file": { "type": "string", "pattern": "^tree-sitter-[a-z]+\\.wasm$" },
+          "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+          "bytes": { "type": "integer", "minimum": 1 },
+          "source": {
+            "type": "object",
+            "required": ["repository", "tag", "commit", "releasedAt"],
+            "properties": {
+              "repository": { "type": "string", "pattern": "^tree-sitter/tree-sitter-[a-z-]+$" },
+              "tag": { "type": "string", "pattern": "^v\\d+\\.\\d+\\.\\d+$" },
+              "commit": { "type": "string", "pattern": "^[a-f0-9]{40}$" },
+              "releasedAt": { "type": "string", "format": "date-time" }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false
+      },
+      "uniqueItems": true
+    }
+  },
+  "additionalProperties": false
+}

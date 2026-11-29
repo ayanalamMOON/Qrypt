@@ -1,0 +1,35 @@
+{
+  "name": "@qrypt/parsers",
+  "version": "0.1.0",
+  "private": false,
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "files": ["dist", "grammars", "README.md"],
+  "dependencies": {
+    "@qrypt/core": "workspace:*",
+    "web-tree-sitter": "0.26.11"
+  },
+  "devDependencies": {
+    "@2h2d/tree-sitter-wasms": "0.2.1",
+    "@types/node": "^26.0.0",
+    "tsup": "^8.5.0",
+    "typescript": "^5.9.3",
+    "vitest": "^4.0.0"
+  },
+  "scripts": {
+    "build": "tsup src/index.ts --format esm --dts",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "vendor:grammars": "node scripts/vendor-grammars.mjs",
+    "test": "vitest run",
+    "clean": "node -e \"process.exit(0)\""
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  }
+}

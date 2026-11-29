@@ -1,0 +1,44 @@
+{
+  "name": "qrypt-lens",
+  "displayName": "Qrypt Lens",
+  "description": "Local-first cryptographic intelligence and post-quantum migration assistance.",
+  "version": "0.1.0",
+  "publisher": "qrypt",
+  "license": "UNLICENSED",
+  "engines": {
+    "vscode": "^1.105.0"
+  },
+  "categories": [
+    "Other",
+    "Programming Languages",
+    "Linters"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [],
+    "viewsContainers": {
+      "activitybar": []
+    },
+    "configuration": {
+      "title": "Qrypt Lens",
+      "properties": {}
+    }
+  },
+  "scripts": {
+    "build": "esbuild src/extension.ts --bundle --platform=node --external:vscode --outfile=dist/extension.js",
+    "watch": "esbuild src/extension.ts --bundle --platform=node --external:vscode --outfile=dist/extension.js --watch",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "package": "vsce package"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@types/vscode": "^1.105.0",
+    "@types/node": "^26.0.0",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.9.3",
+    "@vscode/vsce": "^3.0.0"
+  }
+}

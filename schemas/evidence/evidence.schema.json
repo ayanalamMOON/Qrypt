@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://qrypt.dev/schemas/evidence-1.0.0.json",
+  "title": "Qrypt Evidence Reference",
+  "type": "object",
+  "required": [
+    "evidenceId",
+    "sourceType",
+    "sourceRef",
+    "contentHash"
+  ],
+  "properties": {
+    "evidenceId": {
+      "type": "string"
+    },
+    "sourceType": {
+      "enum": [
+        "source-location",
+        "dependency-manifest",
+        "standard-section",
+        "library-documentation",
+        "test-result",
+        "graph-edge"
+      ]
+    },
+    "sourceRef": {
+      "type": "string"
+    },
+    "contentHash": {
+      "type": "string"
+    },
+    "capturedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "trustLevel": {
+      "enum": [
+        "authoritative",
+        "repository-observed",
+        "generated",
+        "unverified"
+      ]
+    }
+  }
+}

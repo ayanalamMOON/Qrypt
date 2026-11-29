@@ -1,0 +1,133 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://qrypt.dev/schemas/finding-1.0.0.json",
+  "title": "Qrypt Finding",
+  "type": "object",
+  "required": [
+    "findingId",
+    "repositoryId",
+    "algorithmId",
+    "cryptographicRole",
+    "evidence",
+    "detectionMethod",
+    "confidence",
+    "ruleVersion"
+  ],
+  "properties": {
+    "findingId": {
+      "type": "string"
+    },
+    "repositoryId": {
+      "type": "string"
+    },
+    "algorithmId": {
+      "type": "string"
+    },
+    "cryptographicRole": {
+      "enum": [
+        "digital-signature",
+        "key-establishment",
+        "encryption",
+        "hashing",
+        "integrity",
+        "key-derivation",
+        "authentication",
+        "protocol",
+        "unknown"
+      ]
+    },
+    "filePath": {
+      "type": "string"
+    },
+    "symbol": {
+      "type": "string"
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "filePath",
+          "lineStart",
+          "lineEnd"
+        ],
+        "properties": {
+          "filePath": {
+            "type": "string"
+          },
+          "lineStart": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "lineEnd": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "snippetHash": {
+            "type": "string"
+          },
+          "symbol": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 500
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "detectionMethod": {
+      "enum": [
+        "exact-api",
+        "ast-pattern",
+        "semantic-resolution",
+        "dependency-metadata",
+        "configuration",
+        "manual"
+      ]
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "ruleVersion": {
+      "type": "string"
+    },
+    "standardsReferences": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "severity": {
+      "enum": [
+        "critical",
+        "high",
+        "medium",
+        "low",
+        "informational"
+      ],
+      "default": "informational"
+    },
+    "quantumReadiness": {
+      "enum": [
+        "quantum-vulnerable",
+        "post-quantum",
+        "hybrid",
+        "unknown"
+      ],
+      "default": "unknown"
+    },
+    "title": {
+      "type": "string",
+      "maxLength": 240
+    },
+    "rationale": {
+      "type": "string",
+      "maxLength": 2000
+    }
+  },
+  "additionalProperties": false
+}

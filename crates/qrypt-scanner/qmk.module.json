@@ -1,0 +1,33 @@
+﻿{
+    "id":  "@qrypt/scanner",
+    "version":  "0.1.0",
+    "apiVersion":  "1",
+    "runtime":  "node",
+    "moduleFormat":  "esm",
+    "provides":  [
+                     "qrypt.repository.scan",
+                     "qrypt.repository.index"
+                 ],
+    "requires":  [
+                     "qrypt.parser.syntax-tree",
+                     "qrypt.crypto.detection",
+                     "qrypt.security.detection"
+                 ],
+    "optionalRequires":  [
+
+                         ],
+    "permissions":  [
+                        "filesystem.workspace-read"
+                    ],
+    "lifecycle":  [
+                      "configure",
+                      "register",
+                      "start",
+                      "stop",
+                      "dispose"
+                  ],
+    "healthChecks":  [
+
+                     ],
+    "status":  "experimental"
+}

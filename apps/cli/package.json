@@ -1,0 +1,58 @@
+{
+  "name": "@qrypt/cli",
+  "version": "0.1.0",
+  "private": false,
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "dependencies": {
+    "@inquirer/prompts": "8.8.1",
+    "@qrypt/cbom": "workspace:*",
+    "@qrypt/core": "workspace:*",
+    "@qrypt/graph": "workspace:*",
+    "@qrypt/intelligence": "workspace:*",
+    "@qrypt/migration": "workspace:*",
+    "@qrypt/parsers": "workspace:*",
+    "@qrypt/scanner": "workspace:*",
+    "@qrypt/semantic": "workspace:*",
+    "@qrypt/standards": "workspace:*",
+    "@qrypt/verification": "workspace:*",
+    "commander": "^14.0.0",
+    "kleur": "^4.1.5",
+    "ora": "^9.0.0",
+    "yaml": "^2.9.1",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.0.0",
+    "tsup": "^8.5.0",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.3"
+  },
+  "scripts": {
+    "dev": "tsx src/index.ts",
+    "dev:watch": "tsx watch src/index.ts",
+    "start": "node dist/index.js",
+    "build": "tsup src/index.ts --format esm --dts --clean",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "prepack": "pnpm build"
+  },
+  "engines": {
+    "node": ">=26.0.0 <27"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "qrypt": "./dist/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  }
+}

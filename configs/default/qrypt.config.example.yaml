@@ -1,0 +1,17 @@
+workspaceRoots: []
+inferenceProvider: ollama
+inferenceBaseUrl: http://127.0.0.1:11434
+inferenceModel: qwen3.5:4b
+allowNetwork: false
+telemetryEnabled: false
+maxFileSizeBytes: 2000000
+maxTotalScanBytes: 256000000
+maxFiles: 50000
+maxDepth: 64
+excludePatterns:
+  - node_modules/**
+  - .git/**
+  - dist/**
+  - build/**
+  - .qrypt/**
+grammars: {}

@@ -1,0 +1,32 @@
+﻿{
+    "id":  "@qrypt/verification",
+    "version":  "0.1.0",
+    "apiVersion":  "1",
+    "runtime":  "node",
+    "moduleFormat":  "esm",
+    "provides":  [
+                     "qrypt.verification.run",
+                     "qrypt.verification.results"
+                 ],
+    "requires":  [
+                     "qrypt.migration.patch-proposal"
+                 ],
+    "optionalRequires":  [
+
+                         ],
+    "permissions":  [
+                        "process.compiler-execution",
+                        "filesystem.workspace-write"
+                    ],
+    "lifecycle":  [
+                      "configure",
+                      "register",
+                      "start",
+                      "stop",
+                      "dispose"
+                  ],
+    "healthChecks":  [
+
+                     ],
+    "status":  "experimental"
+}

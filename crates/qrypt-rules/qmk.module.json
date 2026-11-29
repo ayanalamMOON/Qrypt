@@ -1,0 +1,32 @@
+﻿{
+    "id":  "@qrypt/rules",
+    "version":  "0.1.0",
+    "apiVersion":  "1",
+    "runtime":  "node",
+    "moduleFormat":  "esm",
+    "provides":  [
+                     "qrypt.crypto.detection",
+                     "qrypt.security.detection"
+                 ],
+    "requires":  [
+                     "qrypt.parser.syntax-tree",
+                     "qrypt.standards.registry-read"
+                 ],
+    "optionalRequires":  [
+
+                         ],
+    "permissions":  [
+
+                    ],
+    "lifecycle":  [
+                      "configure",
+                      "register",
+                      "start",
+                      "stop",
+                      "dispose"
+                  ],
+    "healthChecks":  [
+
+                     ],
+    "status":  "experimental"
+}

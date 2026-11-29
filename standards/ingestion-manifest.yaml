@@ -1,0 +1,14 @@
+version: 1
+ingestion:
+  network_access_default: false
+  require_content_hash: true
+  require_source_url: true
+  require_license_review: true
+  preserve_document_version: true
+  preserve_section_and_page: true
+  collections:
+    - nist
+    - rfc
+    - cyclonedx
+    - library-docs
+    - migration-guidance

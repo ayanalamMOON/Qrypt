@@ -1,0 +1,35 @@
+﻿{
+    "id":  "@qrypt/migration",
+    "version":  "0.1.0",
+    "apiVersion":  "1",
+    "runtime":  "node",
+    "moduleFormat":  "esm",
+    "provides":  [
+                     "qrypt.migration.plan",
+                     "qrypt.migration.patch-proposal"
+                 ],
+    "requires":  [
+                     "qrypt.crypto.graph",
+                     "qrypt.standards.registry-read",
+                     "qrypt.llm.inference"
+                 ],
+    "optionalRequires":  [
+
+                         ],
+    "permissions":  [
+                        "filesystem.workspace-read",
+                        "filesystem.workspace-write",
+                        "process.compiler-execution"
+                    ],
+    "lifecycle":  [
+                      "configure",
+                      "register",
+                      "start",
+                      "stop",
+                      "dispose"
+                  ],
+    "healthChecks":  [
+
+                     ],
+    "status":  "experimental"
+}

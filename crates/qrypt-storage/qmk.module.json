@@ -1,0 +1,32 @@
+﻿{
+    "id":  "@qrypt/storage",
+    "version":  "0.1.0",
+    "apiVersion":  "1",
+    "runtime":  "node",
+    "moduleFormat":  "esm",
+    "provides":  [
+                     "qrypt.storage.metadata",
+                     "qrypt.storage.audit"
+                 ],
+    "requires":  [
+                     "qrypt.kernel"
+                 ],
+    "optionalRequires":  [
+
+                         ],
+    "permissions":  [
+                        "filesystem.app-data-read",
+                        "filesystem.app-data-write"
+                    ],
+    "lifecycle":  [
+                      "configure",
+                      "register",
+                      "start",
+                      "stop",
+                      "dispose"
+                  ],
+    "healthChecks":  [
+
+                     ],
+    "status":  "experimental"
+}

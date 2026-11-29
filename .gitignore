@@ -1,0 +1,29 @@
+node_modules/
+.venv/
+.cache/
+.pnpm-store/
+dist/
+build/
+.next/
+out/
+coverage/
+.vscode-test/
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
+*.db
+*.sqlite
+*.sqlite3
+.qrypt/
+.qrypt-cache/
+.qrypt-worktrees/
+models/
+model-cache/
+research/data/raw/
+research/data/processed/
+research/results/private/
+/Project Report/
+/\# Qrypt Local-First Post-Quantum Cr.txt
+.DS_Store
+Thumbs.db

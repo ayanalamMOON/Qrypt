@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "package": {
+    "name": "@2h2d/tree-sitter-wasms",
+    "version": "0.2.1"
+  },
+  "toolchain": {
+    "treeSitter": "tree-sitter 0.26.11",
+    "wasiSdk": "33.0+m\nwasi-libc: 161b3195fc25\nllvm: 4434dabb6991\nllvm-version: 22.1.0\nconfig: f992bcc08219",
+    "binaryen": "wasm-opt version 131 (version_131)"
+  },
+  "runtime": {
+    "package": "web-tree-sitter",
+    "version": "0.26.11"
+  },
+  "grammars": [
+    {
+      "name": "go",
+      "file": "tree-sitter-go.wasm",
+      "sha256": "320fc9b60f62d0cf403ce52db5157009b00f6419c8a42d3bcd53a9563ffaac22",
+      "bytes": 217677,
+      "source": {
+        "repository": "tree-sitter/tree-sitter-go",
+        "tag": "v0.25.0",
+        "commit": "1547678a9da59885853f5f5cc8a99cc203fa2e2c",
+        "releasedAt": "2025-08-29T06:18:35Z"
+      }
+    },
+    {
+      "name": "javascript",
+      "file": "tree-sitter-javascript.wasm",
+      "sha256": "b71f12df003716916572bdce4e96961a5778859ad0b129094f1092921b427b31",
+      "bytes": 413112,
+      "source": {
+        "repository": "tree-sitter/tree-sitter-javascript",
+        "tag": "v0.25.0",
+        "commit": "44c892e0be055ac465d5eeddae6d3e194424e7de",
+        "releasedAt": "2025-09-01T07:12:00Z"
+      }
+    },
+    {
+      "name": "python",
+      "file": "tree-sitter-python.wasm",
+      "sha256": "00b62d8f001e0be0f9d3851f0ee5d182643d10cea910a95d99f1149350210a4b",
+      "bytes": 458055,
+      "source": {
+        "repository": "tree-sitter/tree-sitter-python",
+        "tag": "v0.25.0",
+        "commit": "293fdc02038ee2bf0e2e206711b69c90ac0d413f",
+        "releasedAt": "2025-09-11T06:46:18Z"
+      }
+    },
+    {
+      "name": "rust",
+      "file": "tree-sitter-rust.wasm",
+      "sha256": "c0c5c4f928a7aee2194aa8716c2fdde8eb53a7938feb9011b381b02116d666b5",
+      "bytes": 1115131,
+      "source": {
+        "repository": "tree-sitter/tree-sitter-rust",
+        "tag": "v0.24.2",
+        "commit": "77a3747266f4d621d0757825e6b11edcbf991ca5",
+        "releasedAt": "2026-03-27T21:06:33Z"
+      }
+    },
+    {
+      "name": "tsx",
+      "file": "tree-sitter-tsx.wasm",
+      "sha256": "9e9a617f3ae8d2796156b37035f0f13686b10457c6e14f7449ea8fd76cb3dda2",
+      "bytes": 1447429,
+      "source": {
+        "repository": "tree-sitter/tree-sitter-typescript",
+        "tag": "v0.23.2",
+        "commit": "f975a621f4e7f532fe322e13c4f79495e0a7b2e7",
+        "releasedAt": "2024-11-11T02:34:12Z"
+      }
+    },
+    {
+      "name": "typescript",
+      "file": "tree-sitter-typescript.wasm",
+      "sha256": "20706cdc5c6166e8eae62b2b18f9c3faff4af779359f0e34f6ac6a30f6e2b804",
+      "bytes": 1415313,
+      "source": {
+        "repository": "tree-sitter/tree-sitter-typescript",
+        "tag": "v0.23.2",
+        "commit": "f975a621f4e7f532fe322e13c4f79495e0a7b2e7",
+        "releasedAt": "2024-11-11T02:34:12Z"
+      }
+    }
+  ]
+}

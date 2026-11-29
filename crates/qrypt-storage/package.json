@@ -1,0 +1,35 @@
+﻿{
+    "name":  "@qrypt/storage",
+    "version":  "0.1.0",
+    "private":  false,
+    "type":  "module",
+    "sideEffects":  false,
+    "dependencies":  {
+                         "zod":  "^4.0.0",
+                         "sql.js":  "^1.13.0",
+                         "@qrypt/core":  "workspace:*",
+                         "@qrypt/rag":  "workspace:*",
+                         "@qrypt/standards":  "workspace:*"
+                     },
+    "devDependencies":  {
+                            "typescript":  "^5.9.3",
+                            "tsup":  "^8.5.0",
+                            "vitest":  "^4.0.0",
+                            "@types/node":  "^26.0.0",
+                            "@types/sql.js":  "^1.4.9"
+                        },
+    "scripts":  {
+                    "build":  "tsup src/index.ts --format esm --dts",
+                    "typecheck":  "tsc -p tsconfig.json --noEmit",
+                    "test":  "vitest run",
+                    "clean":  "node -e \"process.exit(0)\""
+                },
+    "main":  "./dist/index.js",
+    "types":  "./dist/index.d.ts",
+    "exports":  {
+                    ".":  {
+                              "types":  "./dist/index.d.ts",
+                              "import":  "./dist/index.js"
+                          }
+                }
+}

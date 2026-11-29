@@ -1,0 +1,22 @@
+version: 1
+documents:
+  - id: NIST-FIPS-203
+    title: Module-Lattice-Based Key-Encapsulation Mechanism Standard
+    url: https://csrc.nist.gov/pubs/fips/203/final
+    publisher: NIST
+    status: final
+  - id: NIST-FIPS-204
+    title: Module-Lattice-Based Digital Signature Standard
+    url: https://csrc.nist.gov/pubs/fips/204/final
+    publisher: NIST
+    status: final
+  - id: NIST-FIPS-205
+    title: Stateless Hash-Based Digital Signature Standard
+    url: https://csrc.nist.gov/pubs/fips/205/final
+    publisher: NIST
+    status: final
+  - id: NIST-IR-8547
+    title: Transition to Post-Quantum Cryptography Standards
+    url: https://csrc.nist.gov/pubs/ir/8547/final
+    publisher: NIST
+    status: final

@@ -1,0 +1,32 @@
+﻿{
+    "id":  "@qrypt/core",
+    "version":  "0.1.0",
+    "apiVersion":  "1",
+    "runtime":  "node",
+    "moduleFormat":  "esm",
+    "provides":  [
+                     "qrypt.kernel",
+                     "qrypt.contracts",
+                     "qrypt.events"
+                 ],
+    "requires":  [
+
+                 ],
+    "optionalRequires":  [
+
+                         ],
+    "permissions":  [
+
+                    ],
+    "lifecycle":  [
+                      "configure",
+                      "register",
+                      "start",
+                      "stop",
+                      "dispose"
+                  ],
+    "healthChecks":  [
+
+                     ],
+    "status":  "experimental"
+}

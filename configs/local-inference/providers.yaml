@@ -1,0 +1,22 @@
+version: 1
+providers:
+  ollama:
+    enabled: true
+    defaultBaseUrl: http://127.0.0.1:11434
+    defaultModel: qwen3.5:4b
+    capabilities: [chat, structured-output]
+    request:
+      stream: false
+      temperature: 0
+      maximumTokens: 2048
+      timeoutMs: 180000
+      responseFormat: json
+  llama-cpp:
+    enabled: false
+    capabilities: [chat, embeddings]
+policy:
+  cloudFallback: false
+  requireLocalAddress: true
+  redactSecrets: true
+  autoPullModels: false
+  modelOutputIsAdvisory: true

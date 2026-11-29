@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://qrypt.dev/schemas/qmk-module-1.0.0.json",
+  "title": "QMK Module Manifest",
+  "type": "object",
+  "required": [
+    "id",
+    "version",
+    "apiVersion",
+    "runtime",
+    "moduleFormat",
+    "provides",
+    "requires",
+    "optionalRequires",
+    "permissions",
+    "lifecycle",
+    "status"
+  ],
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "version": {
+      "type": "string"
+    },
+    "apiVersion": {
+      "type": "string"
+    },
+    "runtime": {
+      "const": "node"
+    },
+    "moduleFormat": {
+      "const": "esm"
+    },
+    "provides": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "requires": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "optionalRequires": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "permissions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "lifecycle": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "configure",
+          "register",
+          "start",
+          "stop",
+          "dispose"
+        ]
+      }
+    },
+    "healthChecks": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "status": {
+      "enum": [
+        "scaffold-only",
+        "experimental",
+        "stable",
+        "deprecated"
+      ]
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,16 @@
+version: 1
+rule_sets:
+  - id: public-key
+    enabled: true
+  - id: symmetric
+    enabled: true
+  - id: hashing
+    enabled: true
+  - id: pqc
+    enabled: true
+  - id: protocols
+    enabled: true
+policy:
+  unknown_algorithm: report-as-unclassified
+  classify_from_registry_only: true
+  never_infer_security_status_from_llm: true

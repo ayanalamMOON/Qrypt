@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://qrypt.dev/schemas/migration-plan-1.0.0.json",
+  "title": "Qrypt Migration Plan",
+  "type": "object",
+  "required": [
+    "planId",
+    "findingIds",
+    "steps",
+    "requiresHumanApproval"
+  ],
+  "properties": {
+    "planId": {
+      "type": "string"
+    },
+    "findingIds": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "targetAlgorithmId": {
+      "type": "string"
+    },
+    "steps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "stepId",
+          "description",
+          "acceptanceCriteria"
+        ],
+        "properties": {
+          "stepId": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "evidenceIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "acceptanceCriteria": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "unknowns": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "requiresHumanApproval": {
+      "const": true
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "reviewed",
+        "approved",
+        "implemented",
+        "verified",
+        "rejected"
+      ]
+    }
+  }
+}

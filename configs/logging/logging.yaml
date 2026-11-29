@@ -1,0 +1,10 @@
+version: 1
+level: info
+format: json
+redact:
+  - authorization
+  - private_key
+  - secret
+  - token
+  - credential
+  - source_snippet

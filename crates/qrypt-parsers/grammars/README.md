@@ -1,0 +1,3 @@
+# Bundled Tree-sitter grammars
+
+This directory contains the exact runtime WASM assets distributed with Qrypt. `grammar.lock.json` pins their official upstream revisions, build toolchain and SHA-256 digests; the lock format is defined in `../../../schemas/parsers/tree-sitter-grammar-lock.schema.json`. `licenses/` retains each grammar license and the WASM package license. `scripts/vendor-grammars.mjs` verifies and copies the six supported grammars from the pinned package, then writes the provenance lock. The source repository, immutable commit, release tag and binary digest are recorded for every grammar.

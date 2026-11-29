@@ -1,0 +1,33 @@
+﻿{
+    "id":  "@qrypt/rag",
+    "version":  "0.1.0",
+    "apiVersion":  "1",
+    "runtime":  "node",
+    "moduleFormat":  "esm",
+    "provides":  [
+                     "qrypt.rag.search",
+                     "qrypt.rag.citations"
+                 ],
+    "requires":  [
+                     "qrypt.standards.registry-read",
+                     "qrypt.llm.inference"
+                 ],
+    "optionalRequires":  [
+
+                         ],
+    "permissions":  [
+                        "filesystem.app-data-read",
+                        "filesystem.app-data-write"
+                    ],
+    "lifecycle":  [
+                      "configure",
+                      "register",
+                      "start",
+                      "stop",
+                      "dispose"
+                  ],
+    "healthChecks":  [
+
+                     ],
+    "status":  "experimental"
+}

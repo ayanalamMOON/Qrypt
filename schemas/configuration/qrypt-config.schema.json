@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://qrypt.dev/schemas/config-1.0.0.json",
+  "title": "Qrypt Configuration",
+  "type": "object",
+  "properties": {
+    "workspaceRoots": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": []
+    },
+    "inferenceProvider": {
+      "enum": [
+        "ollama",
+        "llama.cpp",
+        "disabled"
+      ],
+      "default": "ollama"
+    },
+    "inferenceBaseUrl": {
+      "type": "string",
+      "format": "uri",
+      "default": "http://127.0.0.1:11434"
+    },
+    "inferenceModel": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9._:/-]{1,128}$",
+      "default": "qwen3.5:4b"
+    },
+    "allowNetwork": {
+      "type": "boolean",
+      "default": false
+    },
+    "telemetryEnabled": {
+      "const": false,
+      "default": false
+    },
+    "maxFileSizeBytes": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 100000000,
+      "default": 2000000
+    },
+    "maxTotalScanBytes": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 2000000000,
+      "default": 256000000
+    },
+    "maxFiles": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 500000,
+      "default": 50000
+    },
+    "maxDepth": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 128,
+      "default": 64
+    },
+    "excludePatterns": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": ["node_modules/**", ".git/**", "dist/**", "build/**", ".qrypt/**"]
+    },
+    "grammars": {
+      "type": "object",
+      "properties": {
+        "go": { "type": "string" },
+        "rust": { "type": "string" },
+        "typescript": { "type": "string" },
+        "tsx": { "type": "string" },
+        "javascript": { "type": "string" },
+        "python": { "type": "string" }
+      },
+      "additionalProperties": false,
+      "default": {}
+    }
+  },
+  "additionalProperties": false
+}
